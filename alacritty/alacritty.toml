@@ -2,11 +2,19 @@
 startup_mode = "Maximized"
 
 [font]
-size = 14.0
+size = 12.0
 
 [terminal]
-[terminal.shell]
-program = "/usr/bin/fish"
+# Shell: intentionally not set, so Alacritty uses its default behaviour:
+#   1. the $SHELL environment variable, or if unset
+#   2. the user's login shell (the one set with `chsh -s <path-to-fish>`)
+# This keeps the config portable (fish lives in /usr/bin on Linux, but in
+# /opt/homebrew/bin or /usr/local/bin on macOS).
+# The default cannot be written as a value here, uncommenting the section below
+# hardcodes a specific shell instead.
+#
+# [terminal.shell]
+# program = "/usr/bin/fish"
 
 # Base16 Default Dark 256 - alacritty color config
 [colors.primary]

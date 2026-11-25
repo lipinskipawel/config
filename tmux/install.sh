@@ -23,7 +23,8 @@ case $yn in
 		echo "You have to install following packages"
 		echo "             fzf"
 		echo "             ripgrep"
-		echo "             xclip"
+		echo "             xclip (X11)"
+		echo "             wl-clipboard (Wayland)"
 		echo ""
 		echo "Removing existing configuration"
 		rm -rf $tmux_config
