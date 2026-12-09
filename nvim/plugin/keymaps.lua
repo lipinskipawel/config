@@ -144,6 +144,17 @@ vim.keymap.set("n", "so", function()
 end)
 vim.keymap.set("n", "<leader>,", ":set invlist<CR>", { desc = "Show/hide hidden characters" })
 
+-- delete files that holds register data
+vim.keymap.set("n", "<leader>dcp", function()
+    -- Neovim rewrites shada on exit from in-memory state, so stop this session from writing it back
+    vim.o.shadafile = "NONE"
+    local files = vim.fn.glob(vim.fn.stdpath("state") .. "/shada/*", false, true)
+    for _, file in ipairs(files) do
+        vim.fn.delete(file)
+    end
+    vim.notify("Deleted " .. #files .. " shada file(s); this session will not write a new one")
+end, { desc = "Delete shada file (registers, marks, history)" })
+
 vim.keymap.set("n", "<Up>", "<Nop>", { desc = "No arrows" })
 vim.keymap.set("n", "<Down>", "<Nop>", { desc = "No arrows" })
 vim.keymap.set("n", "<Left>", "<Nop>", { desc = "No arrows" })
