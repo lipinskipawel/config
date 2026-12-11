@@ -1,5 +1,5 @@
 #!/bin/bash
 
 cd ..
-ln -s $(pwd)/alacritty ~/.config/alacritty
-
+mkdir -p ~/.config
+ln -sfn $(pwd)/alacritty ~/.config/alacritty

@@ -1,4 +1,5 @@
 #!/bin/bash
 
 cd ..
-ln -sr awesome ~/.config/awesome
+mkdir -p ~/.config
+ln -sfnr awesome ~/.config/awesome

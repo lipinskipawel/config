@@ -4,4 +4,5 @@ cd ..
 
 rm -rf ~/.local/share/nvim
 rm -rf ~/.config/nvim
-ln -s $(pwd)/nvim ~/.config/nvim
+mkdir -p ~/.config
+ln -sfn $(pwd)/nvim ~/.config/nvim

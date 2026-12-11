@@ -2,4 +2,5 @@
 
 set -e
 
-ln -s $(pwd)/conf.yaml ~/.config/ghorg/conf.yaml
+mkdir -p ~/.config/ghorg
+ln -sfn $(pwd)/conf.yaml ~/.config/ghorg/conf.yaml

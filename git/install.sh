@@ -1,5 +1,5 @@
 #!/bin/bash
 
 cd ..
-ln -s $(pwd)/git/gitconfig ~/.gitconfig
-ln -s $(pwd)/git/gitignore ~/.gitignore
+ln -sfn $(pwd)/git/gitconfig ~/.gitconfig
+ln -sfn $(pwd)/git/gitignore ~/.gitignore

@@ -6,8 +6,8 @@ tmux_config=~/.config/tmux
 
 function install_tmux() {
 	echo "Installing..."
-	ln -s $(pwd)/theme.conf $tmux_config/theme.conf
-	ln -s $(pwd)/tmux.conf ~/.tmux.conf
+	ln -sfn $(pwd)/theme.conf $tmux_config/theme.conf
+	ln -sfn $(pwd)/tmux.conf ~/.tmux.conf
 }
 
 # https://bash.cyberciti.biz/guide/Here_documents
