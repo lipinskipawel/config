@@ -82,7 +82,8 @@ set('i', '<C-s>', vim.lsp.buf.signature_help, { desc = "Dispaly signature help u
 
 -- see also config of lsp-zero
 -- https://lsp-zero.netlify.app/blog/lsp-config-overview.html
-set('n', '<C-w>d', '<cmd>lua vim.diagnostic.open_float()<CR>', { desc = "Open floating window with errors/warnings" })
+-- To Open floating window with errors/warnings use <C-w><C-d>, this is the default mapping
+-- that will use <cmd>lua vim.diagnostic.open_float()<CR>
 set('n', '<C-w>o', function() vim.lsp.buf.workspace_symbol() end, { desc = "Query workspace symbols" })
 
 -- investigate
