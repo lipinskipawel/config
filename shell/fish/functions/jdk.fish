@@ -12,12 +12,14 @@ function jdk
   end
 
   set --local TARGET_JDK_BIN $HOME/.jdks/$argv[1]/bin
-  for binaries in  (ls -N $TARGET_JDK_BIN)
-    set --local TARGET $HOME/.jdks/$argv[1]/bin/$binaries
-    set --local DIRECTORY $HOME/.local/bin/$binaries
-    rm -rf $DIRECTORY
-    ln -sr $TARGET $DIRECTORY
+  set --local LINK_DIR $HOME/.local/bin/jdk
+
+  # the directory holds only jdk links, start clean so no binaries from a previous jdk stay behind
+  rm -rf $LINK_DIR
+  mkdir -p $LINK_DIR
+
+  for binaries in (ls -N $TARGET_JDK_BIN)
+    ln -s $TARGET_JDK_BIN/$binaries $LINK_DIR/$binaries
   end
   java -version
 end
-
