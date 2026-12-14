@@ -1,13 +1,21 @@
 if status is-interactive
-  if not command -q fdfind
-    echo "Please install fd-find"
-    echo "sudo apt install fd-find"
-    echo ""
-  else
-    if not test -e $HOME/.local/bin/fd
-      ln -s (which fdfind) $HOME/.local/bin/fd
-      echo "Linked fd -> "(which fdfind)
-    end
+  switch (uname)
+    case Darwin
+      if not command -q fd
+        echo "Please install fd"
+        echo "brew install fd"
+        echo ""
+      end
+    case Linux
+      if command -q fd
+        # Arch, Fedora and others ship the binary as fd
+      else if command -q fdfind
+        # Debian/Ubuntu ship the binary as fdfind
+        mkdir -p $HOME/.local/bin
+        ln -sfn (command -v fdfind) $HOME/.local/bin/fd
+        echo "Linked fd -> "(command -v fdfind)
+      else
+        echo "Please install fd"
+      end
   end
 end
-
