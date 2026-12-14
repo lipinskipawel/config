@@ -2,6 +2,8 @@
 
 DIRS=(
 	"$HOME/project"
+	"$HOME/project/github"
+	"$HOME/project/lipinskipawel"
 	"$HOME/work"
 )
 

@@ -2,16 +2,10 @@
 
 set -e
 
-# unlink ~/.local/bin/tmux-sessionizer.sh
-# unlink ~/.local/bin/tmux-work-session.sh
-# unlink ~/.local/bin/tmux-kill-window.sh
-# unlink ~/.local/bin/tmux-kill-session.sh
-# unlink ~/.local/bin/tmux-worktree.sh
+mkdir -p ~/.local/bin/tmux
 
-mkdir -p ~/.local/bin
-
-ln -sfn $(pwd)/tmux-sessionizer.sh ~/.local/bin/
-ln -sfn $(pwd)/tmux-work-session.sh ~/.local/bin/
-ln -sfn $(pwd)/tmux-kill-window.sh ~/.local/bin/
-ln -sfn $(pwd)/tmux-kill-session.sh ~/.local/bin/
-ln -sfn $(pwd)/tmux-worktree.sh ~/.local/bin/
+ln -sfn $(pwd)/sessionizer.sh ~/.local/bin/tmux/tmux-sessionizer.sh
+ln -sfn $(pwd)/work-session.sh ~/.local/bin/tmux/tmux-work-session.sh
+ln -sfn $(pwd)/kill-window.sh ~/.local/bin/tmux/tmux-kill-window.sh
+ln -sfn $(pwd)/kill-session.sh ~/.local/bin/tmux/tmux-kill-session.sh
+ln -sfn $(pwd)/worktree.sh ~/.local/bin/tmux/tmux-worktree.sh
