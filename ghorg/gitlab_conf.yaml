@@ -11,8 +11,8 @@ GHORG_CLONE_TYPE: org                # "org" for groups, "user" for user repos
 GHORG_CLONE_PROTOCOL: https
 
 # --- GENERAL ---
-GHORG_PRESERVE_DIRECOTRY_STRUCTURE: true
+GHORG_PRESERVE_DIRECTORY_STRUCTURE: true
 GHORG_SKIP_ARCHIVED: true
-GHORG_NO_CLEAN: false                # rest to master
+GHORG_NO_CLEAN: false                # reset to master
 # GHORG_NO_CLEAN: true               # keeps local untracked files
 GHORG_CONCURRENCY: 20

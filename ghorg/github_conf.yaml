@@ -1,0 +1,17 @@
+# GHORG_GITHUB_TOKEN=$(gh auth token) ghorg clone <company-name>
+
+# --- BASE ---
+GHORG_SCM_TYPE: github
+# GHORG_SCM_BASE_URL:                # only needed for GitHub Enterprise
+GHORG_GITHUB_TOKEN:                  # leave empty to use env var
+GHORG_ABSOLUTE_PATH_TO_CLONE_TO: /Users/me/work-app
+
+GHORG_CLONE_TYPE: org                # "org" for organizations, "user" for user repos
+GHORG_CLONE_PROTOCOL: https
+
+# --- GENERAL ---
+GHORG_PRESERVE_DIRECTORY_STRUCTURE: true
+GHORG_SKIP_ARCHIVED: true
+GHORG_NO_CLEAN: false                # reset to master
+# GHORG_NO_CLEAN: true               # keeps local untracked files
+GHORG_CONCURRENCY: 20
