@@ -459,6 +459,22 @@ V          --> expand visuallization to lines
 gq         --> wraps text, so words are not cut and everything is in new line
 gqa        --> wraps around paragraph
 
+# Select mode
+
+Works like selecting text in a "normal" editor: whatever you type replaces the selection.
+In Visual mode keys are commands (`d` deletes), in Select mode keys are text (`d` types 'd').
+Mostly used by snippets: placeholder is selected, so you just type over it.
+
+gh         --> start Select mode, by character (like `v`)
+gH         --> start Select mode, by line (like `V`)
+gCtrl+h    --> start Select mode, by block (like Ctrl+v)
+Ctrl+g     --> switch between Visual and Select mode
+Backspace  --> delete the selection
+
+mini.diff overrides `gh` (stage) and `gH` (reset). Select mode is still available with `v` and then Ctrl+g.
+:help Select-mode
+
+
 # Multi cursor
 
 Start with

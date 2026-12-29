@@ -16,7 +16,7 @@ opt.relativenumber = true
 
 opt.scrolloff = 8
 opt.sidescrolloff = 8
-opt.signcolumn = "yes:1"
+opt.signcolumn = "yes:2" -- one slot for git signs, one for diagnostics
 
 opt.wrap = true
 opt.linebreak = true
