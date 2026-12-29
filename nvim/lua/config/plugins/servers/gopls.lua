@@ -1,4 +1,9 @@
 return {
+    settings = {
+        gopls = {
+            staticcheck = true,
+        },
+    },
     -- settings = {
     --     gopls = {
     --         gofumpt = true,
@@ -7,7 +12,6 @@ return {
     --             unusedparams = true,
     --             shadow = true,
     --         },
-    --         staticcheck = true,
     --         hints = {
     --             assignVariableTypes = true,
     --             compositeLiteralFields = true,
