@@ -70,6 +70,7 @@ end, { desc = "Replace accents" })
 -- default mappings https://neovim.io/doc/user/vim_diff.html#default-mappings
 set('n', '<C-]>', vim.lsp.buf.definition, { desc = "Jumps to the definition" })
 set('n', 'gri', vim.lsp.buf.implementation, { desc = "List all the implementations" })
+set({ 'n', 'x' }, 'gra', vim.lsp.buf.code_action, { desc = "Opens code action dialog" })
 
 set('n', 'grr', vim.lsp.buf.references, { desc = "List all references" })
 set('n', 'grn', vim.lsp.buf.rename, { desc = "Rename all references symbol" })

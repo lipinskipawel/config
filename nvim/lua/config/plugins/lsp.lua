@@ -52,21 +52,18 @@ return {
                     vim.api.nvim_create_autocmd('BufWritePre', {
                         buffer = args.buf,
                         callback = function()
-                            -- gopls formatting is only gofmt, imports are a separate code action
-                            if client.name == "gopls" then
-                                local params = vim.lsp.util.make_range_params(0, client.offset_encoding)
-                                params.context = { only = { "source.organizeImports" }, diagnostics = {} }
-                                local res = client:request_sync("textDocument/codeAction", params, 1000, args.buf)
-                                for _, action in ipairs(res and res.result or {}) do
-                                    if action.edit then
-                                        vim.lsp.util.apply_workspace_edit(action.edit, client.offset_encoding)
-                                    end
-                                end
-                            end
                             vim.lsp.buf.format({ bufnr = args.buf, id = client.id })
                         end,
                     })
                 end
+
+                -- if client.name == "clangd" then return end
+                vim.keymap.set("n", "<leader>p", function()
+                    vim.lsp.buf.code_action({
+                        context = { only = { "source.organizeImports" }, diagnostics = {} },
+                        apply = true,
+                    })
+                end, { buffer = args.buf, desc = "Organize imports" })
             end,
         })
     end
