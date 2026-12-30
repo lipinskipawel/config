@@ -23,6 +23,7 @@ return {
         local mason_tool_installer = require("mason-tool-installer")
         local capabilities = require('blink.cmp').get_lsp_capabilities()
 
+        -- server-specific overrides live in ./servers/<name>.lua
         local ensure_installed = {
             "lua_ls",
             "gopls",
@@ -30,10 +31,7 @@ return {
         }
         mason_tool_installer.setup { ensure_installed = ensure_installed }
 
-        -- server-specific overrides live in ./servers/<name>.lua
-        local servers = { "lua_ls", "gopls", "clangd" }
-
-        for _, name in ipairs(servers) do
+        for _, name in ipairs(ensure_installed) do
             local ok, server_opts = pcall(require, "config.plugins.servers." .. name)
             if not ok then
                 server_opts = {}
