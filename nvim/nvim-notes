@@ -424,10 +424,24 @@ Meta+w     --> <M-w>
 J          --> move line below to the end of line above
 gt         --> move you through the open tabs
 gx         --> open http link
-za         --> to fold/unfold the text
+za         --> to fold/unfold the text (see Folding)
 zz         --> center the view vertically
 zt         --> move view up
 zb         --> move view down
+
+
+# Folding                                                     :help folding
+
+Folds are based on indentation (foldmethod=indent), one level per 'shiftwidth'.
+Files open with all folds expanded (foldlevelstart=99). See plugin/options.lua
+
+za         --> toggle the fold under the cursor (open -> close, closed -> open)
+zc / zo    --> close / open the fold under the cursor (zc again closes the parent)
+zC / zO    --> close / open all fold levels under the cursor
+zM / zR    --> close / open all folds in the file
+zm / zr    --> close / open one more level across the file
+zj / zk    --> jump to the next / previous fold
+zi         --> turn folding on/off
 
 
 # Insert mode

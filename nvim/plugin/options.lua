@@ -36,6 +36,10 @@ opt.incsearch = true
 opt.splitbelow = true
 opt.splitright = true
 
+--- folding ---
+opt.foldmethod = "indent" -- one fold level per 'shiftwidth' of the file (see after/ftplugin)
+opt.foldlevelstart = 99 -- open files with all folds expanded
+
 --- others ---
 opt.swapfile = false
 
