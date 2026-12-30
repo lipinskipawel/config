@@ -21,7 +21,6 @@ return {
     config = function()
         require("mason").setup()
         local mason_tool_installer = require("mason-tool-installer")
-        local lspconfig = require("lspconfig")
         local capabilities = require('blink.cmp').get_lsp_capabilities()
 
         local ensure_installed = {
@@ -40,7 +39,8 @@ return {
                 server_opts = {}
             end
             server_opts.capabilities = capabilities
-            lspconfig[name].setup(server_opts)
+            vim.lsp.config(name, server_opts)
+            vim.lsp.enable(name)
         end
 
         vim.api.nvim_create_autocmd('LspAttach', {
