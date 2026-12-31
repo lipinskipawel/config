@@ -65,17 +65,22 @@ set("n", "<leader>~", function()
     replace_chars_in_line("Ż", "Z")
 end, { desc = "Replace accents" })
 
+-- LSP default mappings (:help lsp-defaults)
+set('n', '<C-]>', '<C-]>zz', { desc = "Jump to definition and center" })
+set('n', 'grn', vim.lsp.buf.rename, { desc = "Rename symbol under the cursor" })
+set('n', 'grr', vim.lsp.buf.references, { desc = "List all references" })
+set('n', 'gri', vim.lsp.buf.implementation, { desc = "List all implementations" })
+set('n', 'grt', vim.lsp.buf.type_definition, { desc = "Jump to type definition" })
+set('n', 'gO', vim.lsp.buf.document_symbol, { desc = "List symbols in the current file" })
+set('n', 'grx', vim.lsp.codelens.run, { desc = "Run code lens on the current line" })
+set({ 'n', 'x' }, 'gra', vim.lsp.buf.code_action, { desc = "Open code actions" })
+set({ 'i', 's' }, '<C-s>', vim.lsp.buf.signature_help, { desc = "Display signature help" })
+-- K (hover) is also a default, but nvim maps it per buffer when LSP attaches.
+-- Mapping it globally would break K in buffers without LSP (help, man pages).
+
 -- PR in neovim https://github.com/neovim/neovim/pull/28650/files
 -- :help lsp-quickstart
 -- default mappings https://neovim.io/doc/user/vim_diff.html#default-mappings
-set('n', '<C-]>', vim.lsp.buf.definition, { desc = "Jumps to the definition" })
-set('n', 'gri', vim.lsp.buf.implementation, { desc = "List all the implementations" })
-set({ 'n', 'x' }, 'gra', vim.lsp.buf.code_action, { desc = "Opens code action dialog" })
-
-set('n', 'grr', vim.lsp.buf.references, { desc = "List all references" })
-set('n', 'grn', vim.lsp.buf.rename, { desc = "Rename all references symbol" })
-set({ 'n', 'x' }, 'gra', vim.lsp.buf.code_action, { desc = "Open code action under the cursor" })
-set('i', '<C-s>', vim.lsp.buf.signature_help, { desc = "Dispaly signature help under the cursor" })
 -- existing
 -- set('n', '[d', vim.diagnostic.goto_prev, { desc = "Go to previous error" })
 -- set('n', ']d', vim.diagnostic.goto_next, { desc = "Go to next error" })
