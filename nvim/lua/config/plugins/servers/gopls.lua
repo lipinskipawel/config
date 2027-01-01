@@ -2,6 +2,7 @@ return {
     settings = {
         gopls = {
             staticcheck = true,
+            semanticTokens = true, -- based on that nvim picks colors
         },
     },
     -- settings = {
